@@ -140,9 +140,9 @@ export default function AdminDashboard() {
       <div className="max-w-7xl mx-auto">
         {/* SCHOOL HEADER */}
         <div className="mb-8">
-          <div className="flex items-center justify-between bg-white py-6">
-            <div className="flex items-center gap-4">
-              <h1 className="text-2xl font-bold text-gray-900">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white py-6">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
                 Efemini Primary School
               </h1>
               <div className="relative">
@@ -225,7 +225,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* STAT CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           <StatsCard
             title="Total Registered"
             value={registeredStudents.toString()}
@@ -245,89 +245,92 @@ export default function AdminDashboard() {
             value={registrationDeadline}
             color="gray"
             icon={<Calendar className="w-6 h-6" />}
+            className="sm:col-span-2 lg:col-span-1"
           />
         </div>
 
         {/* DROPDOWN AND SEARCH */}
-        <div className="flex border border-gray-300 rounded-md p-4 gap-3 items-center">
-          {/* EXAM TYPE DROPDOWN */}
-          <div className="flex flex-col w-[32%]">
-            <label className="text-sm font-medium text-gray-700 mb-1">
-              Exam Type
-            </label>
-            <select
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-              value={selectedExamType}
-              onChange={(e) => setSelectedExamType(e.target.value)}
-            >
-              {examTypes.map((type) => (
-                <option key={type.value} value={type.value}>
-                  {type.label}
-                </option>
-              ))}
-            </select>
-          </div>
+        <div className="border border-gray-300 rounded-md p-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* EXAM TYPE DROPDOWN */}
+            <div className="flex flex-col">
+              <label className="text-sm font-medium text-gray-700 mb-1">
+                Exam Type
+              </label>
+              <select
+                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                value={selectedExamType}
+                onChange={(e) => setSelectedExamType(e.target.value)}
+              >
+                {examTypes.map((type) => (
+                  <option key={type.value} value={type.value}>
+                    {type.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* EXAM YEAR DROPDOWN */}
-          <div className="flex flex-col w-[32%]">
-            <label className="text-sm font-medium text-gray-700 mb-1">
-              Exam Year
-            </label>
-            <SearchableSelect
-              options={examYears}
-              value={selectedYear}
-              onChange={setSelectedYear}
-              placeholder="Search year..."
-            />
-          </div>
+            {/* EXAM YEAR DROPDOWN */}
+            <div className="flex flex-col">
+              <label className="text-sm font-medium text-gray-700 mb-1">
+                Exam Year
+              </label>
+              <SearchableSelect
+                options={examYears}
+                value={selectedYear}
+                onChange={setSelectedYear}
+                placeholder="Search year..."
+              />
+            </div>
 
-          {/* STATUS DROPDOWN */}
-          <div className="flex flex-col w-[32%]">
-            <label className="text-sm font-medium text-gray-700 mb-1">
-              Status
-            </label>
-            <select
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-              value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-            >
-              {statusOptions.map((status) => (
-                <option key={status.value} value={status.value}>
-                  {status.label}
-                </option>
-              ))}
-            </select>
-          </div>
+            {/* STATUS DROPDOWN */}
+            <div className="flex flex-col">
+              <label className="text-sm font-medium text-gray-700 mb-1">
+                Status
+              </label>
+              <select
+                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                value={selectedStatus}
+                onChange={(e) => setSelectedStatus(e.target.value)}
+              >
+                {statusOptions.map((status) => (
+                  <option key={status.value} value={status.value}>
+                    {status.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* Search Button */}
-          <div className="flex flex-col w-[15%] justify-end">
-            <Button
-              text="Search"
-              bgColor="bg-[#7AC52D]"
-              hoverBgColor="hover:bg-white"
-              hoverTextColor="hover:text-black"
-              iconPosition="right"
-              textColor="text-white"
-              link="/dashboard"
-              border="border-[#7AC52D]"
-              rounded="rounded-full "
-              icon={CiSearch}
-              size="lg"
-              className="w-full mt-5"
-              onClick={() => {
-                console.log("Search clicked with:", {
-                  examType: selectedExamType,
-                  year: selectedYear,
-                  status: selectedStatus,
-                });
-              }}
-            />
+            {/* Search Button */}
+            <div className="flex flex-col justify-end">
+              <Button
+                text="Search"
+                bgColor="bg-[#7AC52D]"
+                hoverBgColor="hover:bg-white"
+                hoverTextColor="hover:text-black"
+                iconPosition="right"
+                textColor="text-white"
+                link="/dashboard"
+                border="border-[#7AC52D]"
+                rounded="rounded-full "
+                icon={CiSearch}
+                size="lg"
+                className="w-full mt-5 sm:mt-0"
+                onClick={() => {
+                  console.log("Search clicked with:", {
+                    examType: selectedExamType,
+                    year: selectedYear,
+                    status: selectedStatus,
+                  });
+                }}
+              />
+            </div>
           </div>
         </div>
 
         {/* ACTION BUTTONS CONTROL */}
-        <Card className="py-6 mb- text-black">
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center space-y-4 lg:space-y-0">
+        <Card className="py-6 mb-6 text-black">
+          <div className="flex flex-col space-y-4">
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-3">
               <Button

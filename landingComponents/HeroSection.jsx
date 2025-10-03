@@ -1,7 +1,7 @@
 import Button from "@/components/Button";
 import Image from "next/image";
 import React from "react";
-import { FiSearch } from 'react-icons/fi';
+import { FiSearch } from "react-icons/fi";
 
 const HeroSection = ({
   h1Text = "Examinations Development Commission, Abia State",
@@ -17,7 +17,7 @@ const HeroSection = ({
     width: 400,
     height: 400,
     alt: "Logo",
-    className: "h-[130%] w-auto object-contain opacity-85"
+    className: "h-[130%] w-auto object-contain opacity-85",
   },
   buttonProps = {
     text: "",
@@ -31,12 +31,12 @@ const HeroSection = ({
     rounded: "",
     size: "",
     className: "",
-    icon: undefined
+    icon: undefined,
   },
   showSearchInput = false,
-  searchValue = '',
+  searchValue = "",
   onSearchChange = () => {},
-  onSearchSubmit = () => {}
+  onSearchSubmit = () => {},
 }) => {
   const renderH1Text = () => {
     if (Array.isArray(h1Text)) {
@@ -66,7 +66,7 @@ const HeroSection = ({
             </React.Fragment>
           );
         }
-        
+
         // DEFAULT TEXT WHITE
         return (
           <React.Fragment key={index}>
@@ -77,7 +77,7 @@ const HeroSection = ({
       });
     }
 
-    if (typeof h1Text === 'string') {
+    if (typeof h1Text === "string") {
       if (useGreenAccentAfterComma) {
         const commaIndex = h1Text.indexOf(",");
         if (commaIndex !== -1) {
@@ -102,15 +102,15 @@ const HeroSection = ({
         ));
       }
     }
-    
+
     return <span className="text-white">{h1Text}</span>;
   };
 
   return (
     <div className="bg-[#182700] relative overflow-hidden mt-16">
-      <div className="flex items-center relative z-10">
+      <div className={`flex items-center relative z-10 ${showLeftImage ? '' : 'justify-center'}`}>
         {/* LEFT CONTENT - Image */}
-        {showLeftImage ? (
+        {showLeftImage && (
           <div className="ml-16">
             <Image
               src="/edcDirector.svg"
@@ -120,12 +120,10 @@ const HeroSection = ({
               className="h-64 w-full object-contain"
             />
           </div>
-        ) : (
-          <div className="ml-16 w-[100px] h-64" />
         )}
 
         {/* MIDDLE CONTENT */}
-        <div className="w-[800px] flex flex-col items-center justify-center px-8 text-center -ml-32">
+        <div className={`w-[800px] flex flex-col items-center justify-center px-8 text-center ${showLeftImage ? '-ml-32' : ''}`}>
           <Button
             text={buttonProps.text}
             bgColor={buttonProps.bgColor}
@@ -138,16 +136,12 @@ const HeroSection = ({
             rounded={buttonProps.rounded}
             icon={buttonProps.icon}
             size={buttonProps.size}
-            className={`w-1/4 mb-5 ${buttonProps.className || ''}`}
+            className={`w-1/4 mb-5 ${buttonProps.className || ""}`}
           />
-
-          
 
           {/* TITLE */}
           <div>
-            <h1 className="text-5xl font-bold mb-3">
-              {renderH1Text()}
-            </h1>
+            <h1 className="text-5xl font-bold mb-3">{renderH1Text()}</h1>
 
             {h2Text && (
               <h2 className="text-2xl font-semibold text-white mb-2">
@@ -157,30 +151,28 @@ const HeroSection = ({
 
             {/* PARAGRAPH */}
             {paragraphText && (
-              <p className="text-white text-base max-w-xl">
-                {paragraphText}
-              </p>
+              <p className="text-white text-base max-w-xl">{paragraphText}</p>
             )}
           </div>
 
           {showSearchInput && (
             <form
-              className="relative flex items-center justify-center mb-5"
-              style={{ width: 411, height: 41 }}
-              onSubmit={e => { e.preventDefault(); onSearchSubmit(searchValue); }}
+              className="relative flex items-center justify-center mb-5 w-full max-w-md mx-auto z-50 md:z-auto"
+              onSubmit={(e) => {
+                e.preventDefault();
+                onSearchSubmit(searchValue);
+              }}
             >
               <input
                 type="text"
                 value={searchValue}
-                onChange={e => onSearchChange(e.target.value)}
+                onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search News"
-                className="w-full h-full pl-4 pr-12 rounded-full bg-white text-black placeholder-gray-400 focus:outline-none border border-[#90CF50]"
-                style={{ width: 411, height: 41 }}
+                className="w-full h-10 sm:h-11 px-4 pr-12 rounded-full bg-white text-black placeholder-gray-400 focus:outline-none border border-[#90CF50] z-50 md:z-auto relative"
               />
               <button
                 type="submit"
-                className="absolute right-2 flex items-center justify-center w-8 h-8 rounded-full bg-[#90CF50]"
-                style={{ top: '50%', transform: 'translateY(-50%)' }}
+                className="absolute right-2 top-1/2 transform -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-[#90CF50] z-50 md:z-auto"
               >
                 <FiSearch className="text-white w-5 h-5" />
               </button>

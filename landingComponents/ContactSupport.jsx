@@ -6,7 +6,7 @@ import { BsChatText } from "react-icons/bs";
 
 const cardData = [
   {
-    icon: <BsChatText  className="w-12 h-12 text-[#7AC52D]" />,
+    icon: <BsChatText className="w-12 h-12 text-[#7AC52D]" />,
     title: 'Chat with Us',
     description: 'Reach out instantly via WhatsApp for quick support and answers to your questions.',
     button: {
@@ -21,7 +21,7 @@ const cardData = [
     description: 'Send us an email and our support team will get back to you as soon as possible.',
     button: {
       text: 'Send us an email',
-      link: 'info.platformstechltd@gmail.com',
+      link: 'mailto:info.platformstechltd@gmail.com',
       aria: 'Send Email',
     },
   },
@@ -31,21 +31,20 @@ const cardData = [
     description: 'Speak directly with our support team for urgent matters and immediate assistance.',
     button: {
       text: 'Call Us now',
-      link: 'https://wa.me/2348158271472',
-      aria: 'Call via WhatsApp',
+      link: 'tel:+2348158271472',
+      aria: 'Call Support',
     },
   },
 ];
 
 const ContactSupport = () => {
   return (
-    <div className="w-full bg-white py-12 flex justify-center">
-      <div className="flex gap-8">
+    <div className="w-full bg-white py-12 px-4 md:px-24 flex justify-center">
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-7xl w-full">
         {cardData.map((card, idx) => (
           <div
             key={idx}
-            className="bg-white rounded-xl shadow-lg border border-gray-100 flex flex-col justify-between p-8"
-            style={{ width: 370, height: 324 }}
+            className="bg-white rounded-xl shadow-lg border border-gray-100 flex flex-col justify-between p-6 sm:p-8 w-full h-auto"
           >
             <div>{card.icon}</div>
             <div className="flex-1 flex flex-col justify-center items-start mt-4 mb-4">

@@ -55,7 +55,7 @@ export default function ExamsPage() {
           }}
         /> */}
 
-        <LandingNews />
+        <LandingNews searchValue={searchValue} />
         <FAQ />
         <Footer />
       </div>

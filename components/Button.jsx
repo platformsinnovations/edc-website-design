@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 
 export default function Button({ 
   text,
@@ -13,6 +14,8 @@ export default function Button({
   size = "md", 
   className = "", 
   disabled = false,
+  loading = false,
+  loadingStateText = "Loading...",
   link,
   ...props 
 }) {
@@ -21,7 +24,7 @@ export default function Button({
   const sizes = {
     sm: "px-2 py-1 text-xs",
     md: "px-2.5 py-1.5 text-xs",
-    lg: "px-3 py-2 text-base"
+    lg: "px-6 py-2 text-base"
   }
   
   const buttonClasses = `
@@ -33,15 +36,24 @@ export default function Button({
     ${rounded}
     ${border ? `border-2 ${border}` : ''}
     ${sizes[size]} 
-    ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
+    ${disabled || loading ? 'opacity-50 cursor-not-allowed' : ''}
     ${className}
   `
 
   const content = (
     <>
-      {iconPosition === "left" && Icon && <Icon className={size === "sm" ? "w-4 h-4" : "w-5 h-5"} />}
-      {text}
-      {iconPosition === "right" && Icon && <Icon className={size === "sm" ? "w-4 h-4" : "w-5 h-5"} />}
+      {loading ? (
+        <>
+          <AiOutlineLoading3Quarters className={`${size === "sm" ? "w-4 h-4" : "w-5 h-5"} animate-spin`} />
+          {loadingStateText}
+        </>
+      ) : (
+        <>
+          {iconPosition === "left" && Icon && <Icon className={size === "sm" ? "w-4 h-4" : "w-5 h-5"} />}
+          {text}
+          {iconPosition === "right" && Icon && <Icon className={size === "sm" ? "w-4 h-4" : "w-5 h-5"} />}
+        </>
+      )}
     </>
   )
 
@@ -56,7 +68,7 @@ export default function Button({
   return (
     <button 
       className={buttonClasses}
-      disabled={disabled}
+      disabled={disabled || loading}
       {...props}
     >
       {content}

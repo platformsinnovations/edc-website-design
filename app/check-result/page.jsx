@@ -14,6 +14,19 @@ export default function CheckResultPage() {
     pin: "",
   });
 
+  // LOADING PROPS
+  const [isLoading, setIsLoading] = useState(false);
+  const handleLoginClick = () => {
+    setIsLoading(true);
+    // Navigation will happen from the the link prop
+    // Loading state will be reset when component unmounts or page changes
+
+    // EXPECTED PROPS - for button loading state
+    // loading = { isLoading };
+    // loadingStateText = "Logging in...";
+    // onClick = { handleLoginClick };
+  };
+
   const handleInputChange = (e) => {
     setFormData({
       ...formData,
@@ -33,10 +46,10 @@ export default function CheckResultPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header hideSchoolLogin={true} />
-      <div className="py-12 mt-10 px-4 sm:px-6 lg:px-8">
+      <div className="py-8 md:py-12 mt-6 md:mt-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-4xl shadow-2xl p-8">
-            <h1 className="text-3xl font-bold text-gray-900 text-center mb-8">
+          <div className="bg-white rounded-2xl md:rounded-4xl shadow-2xl p-4 sm:p-6 md:p-8">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-6 md:mb-8">
               Students&apos;{" "}
               <span className="relative inline-block">
                 Result
@@ -56,21 +69,24 @@ export default function CheckResultPage() {
                 </svg>
               </span>
             </h1>
-            <div className="flex flex-col lg:flex-row gap-8 items-stretch">
-              <div className="relative flex items-center justify-center bg-transparent rounded-lg w-full lg:w-1/2 min-h-[450px]">
+            <div className="flex flex-col lg:flex-row gap-6 md:gap-8 items-stretch">
+              {/* IMAGE SECTION - Reduced height on mobile */}
+              <div className="relative flex items-center justify-center bg-transparent rounded-lg w-full lg:w-1/2 min-h-[250px] sm:min-h-[350px] lg:min-h-[450px]">
                 <img
                   src="/checkResultImage.svg"
                   alt="EDC Logo"
-                  className="max-w-[450px] max-h-[450px] object-contain"
+                  className="w-full h-auto max-w-[300px] max-h-[250px] sm:max-w-[400px] sm:max-h-[350px] lg:max-w-[450px] lg:max-h-[450px] object-contain"
                 />
-                <div className="flex gap-2 items-center justify-center bg-[#FFEECC] rounded-lg text-xs text-black px-4 py-2 absolute -bottom-2 left-14">
-                  <IoCheckmarkCircleOutline className="text-[#2B9B5B] w-5 h-5" />
-                  <p>PSLCE Result Available</p>
+                <div className="flex gap-2 items-center justify-center bg-[#FFEECC] rounded-lg text-xs text-black px-3 py-2 absolute -bottom-2 left-4 sm:left-14">
+                  <IoCheckmarkCircleOutline className="text-[#2B9B5B] w-4 h-4 sm:w-5 sm:h-5" />
+                  <p className="text-xs sm:text-sm">PSLCE Result Available</p>
                 </div>
               </div>
-              <div className="bg-white rounded-2xl shadow-xl border px-8 w-full lg:w-[420px] min-h-[350px] flex items-center">
+
+              {/* FORM SECTION */}
+              <div className="bg-white rounded-xl md:rounded-2xl shadow-xl border px-4 py-6 sm:px-6 md:px-8 w-full lg:w-[420px] min-h-[350px] flex items-center">
                 <form className="w-full space-y-4" onSubmit={handleSubmit}>
-                  {/* Exam Type Dropdown */}
+                  {/* EXAM TYPE DROPDOWN */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Exam Type
@@ -79,7 +95,7 @@ export default function CheckResultPage() {
                       name="examType"
                       value={formData.examType}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 border text-black border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border text-black border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm sm:text-base"
                       required
                     >
                       <option value="">Select Exam Type</option>
@@ -91,7 +107,7 @@ export default function CheckResultPage() {
                     </select>
                   </div>
 
-                  {/* Exam Year Dropdown */}
+                  {/* EXAM YEAR DROPDOWN */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Year
@@ -100,7 +116,7 @@ export default function CheckResultPage() {
                       name="examYear"
                       value={formData.examYear}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 border text-black border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border text-black border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm sm:text-base"
                       required
                     >
                       <option value="">Select Year</option>
@@ -112,7 +128,7 @@ export default function CheckResultPage() {
                     </select>
                   </div>
 
-                  {/* Pin Input */}
+                  {/* PIN INPUT */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Pin
@@ -123,23 +139,26 @@ export default function CheckResultPage() {
                       value={formData.pin}
                       onChange={handleInputChange}
                       placeholder="Enter your PIN"
-                      className="w-full px-3 py-2 border text-black border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border text-black border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm sm:text-base"
                       required
                     />
                   </div>
 
                   <Button
-                    text="School Login"
+                    text="Check Result"
                     bgColor="bg-transparent"
                     hoverBgColor="hover:bg-[#7AC52D]"
                     hoverTextColor="hover:text-white"
                     textColor="text-[#182700]"
                     link="/admin/dashboard"
                     border="border-[#7AC52D]"
-                    rounded="rounded-full "
+                    rounded="rounded-full"
                     icon={FiArrowRightCircle}
                     iconPosition="right"
                     size="lg"
+                    loading={isLoading}
+                    loadingStateText="Checking..."
+                    onClick={handleLoginClick}
                   />
                 </form>
               </div>
