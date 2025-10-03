@@ -29,7 +29,7 @@ export default function SupportPage() {
             border: "border-white",
             rounded: "rounded-full",
             size: "lg",
-            className: "mt-5",
+            className: "w-full md:w-auto mt-5",
           }}
         />
 

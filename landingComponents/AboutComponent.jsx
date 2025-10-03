@@ -2,21 +2,21 @@ import React from "react";
 
 const AboutComponent = () => {
   return (
-    <div className="flex flex-col items-center gap-8 mt-12 mb-24 text-black scroll-smooth">
+    <div className="flex flex-col items-center gap-8 mt-12 mb-24 text-black scroll-smooth px-4 sm:px-6 lg:px-8">
       {/* SECTION 1: The Centre */}
       <section
         id="the-center"
-        className="w-[1150px] max-w-full text-left text-black scroll-mt-24"
+        className="w-full max-w-[1150px] text-left text-black scroll-mt-24"
       >
-        <h1 className="text-black text-left text-2xl font-bold mb-2">
+        <h1 className="text-black text-left text-xl sm:text-2xl font-bold mb-2">
           The Centre
         </h1>
-        <p className="text-black text-left">
+        <p className="text-black text-left text-sm sm:text-base leading-relaxed">
           The Examinations Development Commission (EDC), now a fully recognized
           department within the Ministry of Education, Abia State, was
           established in October 1991 as part of the broader reorganization of
           government ministries following the creation of Abia State on August
-          27, 1991. This pivotal moment in the state’s administrative history
+          27, 1991. This pivotal moment in the state's administrative history
           saw the formation of several key departments under the then combined
           Ministry of Education, Information, Culture, Youth, and Sports. The
           commission began operations under the visionary leadership of Dr. Rex
@@ -43,12 +43,12 @@ const AboutComponent = () => {
       {/* SECTION 2: History of EDC Abia */}
       <section
         id="history-edc-abia"
-        className="w-[1150px] max-w-full text-left text-black scroll-mt-24"
+        className="w-full max-w-[1150px] text-left text-black scroll-mt-24"
       >
-        <h1 className="text-black text-left text-2xl font-bold mb-2">
+        <h1 className="text-black text-left text-xl sm:text-2xl font-bold mb-2">
           History of EDC Abia
         </h1>
-        <p className="text-black text-left">
+        <p className="text-black text-left text-sm sm:text-base leading-relaxed">
           The journey of the Examinations Development Centre began humbly at the
           premises currently occupied by the Joint Admissions and Matriculation
           Board (JAMB) in Umuahia, the capital city of Abia State. At the time
@@ -65,7 +65,7 @@ const AboutComponent = () => {
           staff who demonstrated resilience and commitment to building a
           functional examination system. The founding members were:
         </p>
-        <ul className="text-black text-left list-disc ml-6">
+        <ul className="text-black text-left list-disc ml-4 sm:ml-6 text-sm sm:text-base leading-relaxed space-y-1">
           <li>
             Mr. C.I.N. Ogbonnaya, who became the first Director of Examinations
           </li>
@@ -74,7 +74,7 @@ const AboutComponent = () => {
           <li>Elder E.U. Udonwu</li>
           <li>Mr. I.C. Ugboaja</li>
         </ul>
-        <p className="text-black text-left">
+        <p className="text-black text-left text-sm sm:text-base leading-relaxed mt-4">
           Additionally, Mr. E.A. Onyirimba was assigned to manage the accounts
           unit, providing essential financial oversight during the formative
           phase. These individuals worked tirelessly under difficult conditions
@@ -102,12 +102,12 @@ const AboutComponent = () => {
       {/* SECTION 3: Leadership and Administrative Evolution */}
       <section
         id="list-of-directors"
-        className="w-[1150px] max-w-full text-left text-black scroll-mt-24"
+        className="w-full max-w-[1150px] text-left text-black scroll-mt-24"
       >
-        <h1 className="text-black text-left text-2xl font-bold mb-2">
+        <h1 className="text-black text-left text-xl sm:text-2xl font-bold mb-2">
           Leadership and Administrative Evolution
         </h1>
-        <p className="text-black text-left">
+        <p className="text-black text-left text-sm sm:text-base leading-relaxed">
           Since its inception in 1991, the Examinations Development Commission
           has been guided by a succession of experienced educators and
           administrators whose leadership styles and policy directions have
@@ -120,7 +120,7 @@ const AboutComponent = () => {
           contributions and transitions that have defined the Commission's
           administrative trajectory:
         </p>
-        <ol className="text-black text-left list-decimal ml-6">
+        <ol className="text-black text-left list-decimal ml-4 sm:ml-6 text-sm sm:text-base leading-relaxed space-y-3 mt-4">
           <li>
             <span className="font-bold">Mr. C.I.N. Ogbonnaya</span>
             <br />
@@ -129,7 +129,7 @@ const AboutComponent = () => {
             As the pioneer Director, Mr. Ogbonnaya provided foundational
             leadership during the turbulent post-creation period. He oversaw the
             initial organization of staff, design of operational procedures, and
-            integration of the Commission into the state’s educational
+            integration of the Commission into the state's educational
             architecture.
           </li>
           <li>
@@ -178,7 +178,7 @@ const AboutComponent = () => {
             <br />
             February 2008 – August 2008
             <br />
-            Dame Nwoko’s brief but impactful tenure was marked by efforts to
+            Dame Nwoko's brief but impactful tenure was marked by efforts to
             modernize documentation processes and improve data security. She
             advocated for computer literacy among staff.
           </li>
@@ -225,8 +225,8 @@ const AboutComponent = () => {
             milestone: full migration to online operations.
           </li>
         </ol>
-        <p className="text-black text-left">
-          This progressive lineage reflects the Commission’s enduring commitment
+        <p className="text-black text-left text-sm sm:text-base leading-relaxed mt-4">
+          This progressive lineage reflects the Commission's enduring commitment
           to excellence, adaptability, and service to the educational community
           of Abia State.
         </p>
@@ -235,12 +235,12 @@ const AboutComponent = () => {
       {/* SECTION 4: Government Support */}
       <section
         id="government-support"
-        className="w-[1150px] max-w-full text-left text-black scroll-mt-24"
+        className="w-full max-w-[1150px] text-left text-black scroll-mt-24"
       >
-        <h1 className="text-black text-left text-2xl font-bold mb-2">
+        <h1 className="text-black text-left text-xl sm:text-2xl font-bold mb-2">
           Government Support
         </h1>
-        <p className="text-black text-left">
+        <p className="text-black text-left text-sm sm:text-base leading-relaxed">
           The remarkable progress achieved by the Examinations Development
           Commission would not have been possible without the sustained
           political will and investment from the Government of Abia State,
@@ -248,7 +248,7 @@ const AboutComponent = () => {
           Orji (Ochendo), the Executive Governor of Abia State.
           <br />
           <br />
-          Governor Orji’s administration has consistently prioritized education
+          Governor Orji's administration has consistently prioritized education
           reform as a cornerstone of human capital development and
           socio-economic advancement. His transformation agenda, which
           emphasizes infrastructure renewal, teacher empowerment, curriculum
@@ -261,7 +261,7 @@ const AboutComponent = () => {
           empowering technical teams within the Ministry, the Orji-led
           government demonstrated a deep understanding of the link between
           effective governance and quality education delivery. The success of
-          the EDC’s online initiative serves as a shining example of what can be
+          the EDC's online initiative serves as a shining example of what can be
           achieved when political leadership, bureaucratic competence, and
           technological innovation converge.
           <br />

@@ -6,7 +6,7 @@ const EdcDirectorSection = () => {
   return (
     <section className="relative bg-[#E4F3D5] w-full flex flex-col lg:flex-row items-center justify-between py-12 px-4 sm:px-8 lg:py-16 lg:px-32 gap-6 lg:gap-4">
       {/* LEFT SIDE */}
-      <div className="relative w-full lg:w-1/2 flex justify-center mb-1 -mt-6 sm:-mt-8 lg:mt-0 lg:-ml-20 scale-105">
+      <div className="relative w-full lg:w-1/2 flex justify-center mb-1 -mt-6 sm:-mt-8 lg:mt-0 lg:-ml-20 scale-95">
         <div className="relative">
           <Image
             src="/edcDirectorAsset.svg"

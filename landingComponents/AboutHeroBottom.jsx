@@ -1,6 +1,5 @@
 import React from "react";
 
-
 const SCROLL_DURATION = 1200; 
 const NAVBAR_HEIGHT = 96; // px
 
@@ -29,20 +28,51 @@ function easeInOutQuad(t) {
 
 const AboutHeroBottom = () => {
   return (
-    <div className="mx-auto w-full bg-[#BCE296] h-14 flex items-center justify-center">
-      <nav className="w-full">
-        <ul className="flex flex-row gap-8 justify-center items-center w-full px-8">
+    <div className="mx-auto w-full bg-[#BCE296] h-10 sm:h-12 lg:h-14 flex items-center justify-center">
+      <nav className="w-full overflow-x-auto">
+        <ul 
+          className="
+            flex flex-row justify-center items-center w-full px-2 sm:px-4 lg:px-8
+            gap-2 sm:gap-4 md:gap-6 lg:gap-8
+            text-[10px] sm:text-xs md:text-sm lg:text-base
+            whitespace-nowrap
+          "
+        >
           <li>
-            <a href="#the-center" className="text-black font-bold hover:underline" onClick={e => scrollToSection(e, "the-center")}>The Center</a>
+            <a
+              href="#the-center"
+              className="text-black font-semibold hover:underline"
+              onClick={e => scrollToSection(e, "the-center")}
+            >
+              The Center
+            </a>
           </li>
           <li>
-            <a href="#history-edc-abia" className="text-black font-bold hover:underline" onClick={e => scrollToSection(e, "history-edc-abia")}>History of EDC Abia</a>
+            <a
+              href="#history-edc-abia"
+              className="text-black font-semibold hover:underline"
+              onClick={e => scrollToSection(e, "history-edc-abia")}
+            >
+              History of EDC Abia
+            </a>
           </li>
           <li>
-            <a href="#list-of-directors" className="text-black font-bold hover:underline" onClick={e => scrollToSection(e, "list-of-directors")}>List of Directors</a>
+            <a
+              href="#list-of-directors"
+              className="text-black font-semibold hover:underline"
+              onClick={e => scrollToSection(e, "list-of-directors")}
+            >
+              List of Directors
+            </a>
           </li>
           <li>
-            <a href="#government-support" className="text-black font-bold hover:underline" onClick={e => scrollToSection(e, "government-support")}>Government support</a>
+            <a
+              href="#government-support"
+              className="text-black font-semibold hover:underline"
+              onClick={e => scrollToSection(e, "government-support")}
+            >
+              Government Support
+            </a>
           </li>
         </ul>
       </nav>

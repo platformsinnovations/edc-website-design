@@ -9,11 +9,25 @@ export default function Header({ hideSchoolLogin = false }) {
   // ACTIVE TAB
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const headerRef = useRef(null);
-  
+
+  // LOADING PROPS
+  const [isLoading, setIsLoading] = useState(false);
+  const handleLoginClick = () => {
+    setIsLoading(true);
+    // Navigation will happen from the the link prop
+    // Loading state will be reset when component unmounts or page changes
+
+    // EXPECTED PROPS - for button loading state
+    // loading = { isLoading };
+    // loadingStateText = "Logging in...";
+    // onClick = { handleLoginClick };
+  };
+
   const isActive = (path) => {
-    if (path === '/') {
-      return pathname === '/';
+    if (path === "/") {
+      return pathname === "/";
     }
     return pathname.startsWith(path);
   };
@@ -29,28 +43,32 @@ export default function Header({ hideSchoolLogin = false }) {
   // CLOSE MOBILE MENU ON OUTSIDE CLICK
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (headerRef.current && !headerRef.current.contains(event.target) && isMobileMenuOpen) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target) &&
+        isMobileMenuOpen
+      ) {
         closeMobileMenu();
       }
     };
 
     // EVENT LISTENERS WHEN MOBILE MENU IS OPEN
     if (isMobileMenuOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('touchstart', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("touchstart", handleClickOutside);
     }
 
     // CLEANUP EVENT LISTENERS
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
     };
   }, [isMobileMenuOpen]);
 
   return (
     <header ref={headerRef} className="bg-white fixed top-0 left-0 w-full z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
-        <div className="flex items-center justify-between h-16"> 
+        <div className="flex items-center justify-between h-16">
           {/* LOGO - Left */}
           <Link href="/" className="flex items-center">
             <div className="flex items-center">
@@ -72,14 +90,16 @@ export default function Header({ hideSchoolLogin = false }) {
 
           {/* NAV - Center */}
           <nav
-            className={`hidden md:flex items-center space-x-8 ${hideSchoolLogin ? '' : 'flex-1 justify-center'}`}
+            className={`hidden md:flex items-center space-x-8 ${
+              hideSchoolLogin ? "" : "flex-1 justify-center"
+            }`}
           >
             <Link
               href="/"
               className={`text-gray-700 hover:text-primary-600 font-medium pb-1 border-b-2 transition-colors duration-200 ${
-                isActive('/') 
-                  ? 'border-[#182700] text-[#182700]' 
-                  : 'border-transparent'
+                isActive("/")
+                  ? "border-[#182700] text-[#182700]"
+                  : "border-transparent"
               }`}
             >
               Home
@@ -87,9 +107,9 @@ export default function Header({ hideSchoolLogin = false }) {
             <Link
               href="/exams"
               className={`text-gray-700 hover:text-primary-600 font-medium pb-1 border-b-2 transition-colors duration-200 ${
-                isActive('/exams') 
-                  ? 'border-[#182700] text-[#182700]' 
-                  : 'border-transparent'
+                isActive("/exams")
+                  ? "border-[#182700] text-[#182700]"
+                  : "border-transparent"
               }`}
             >
               Exams
@@ -97,9 +117,9 @@ export default function Header({ hideSchoolLogin = false }) {
             <Link
               href="/about"
               className={`text-gray-700 hover:text-primary-600 font-medium pb-1 border-b-2 transition-colors duration-200 ${
-                isActive('/about') 
-                  ? 'border-[#182700] text-[#182700]' 
-                  : 'border-transparent'
+                isActive("/about")
+                  ? "border-[#182700] text-[#182700]"
+                  : "border-transparent"
               }`}
             >
               About
@@ -107,9 +127,9 @@ export default function Header({ hideSchoolLogin = false }) {
             <Link
               href="/support"
               className={`text-gray-700 hover:text-primary-600 font-medium pb-1 border-b-2 transition-colors duration-200 ${
-                isActive('/support') 
-                  ? 'border-[#182700] text-[#182700]' 
-                  : 'border-transparent'
+                isActive("/support")
+                  ? "border-[#182700] text-[#182700]"
+                  : "border-transparent"
               }`}
             >
               Support
@@ -131,13 +151,16 @@ export default function Header({ hideSchoolLogin = false }) {
                 icon={FiArrowRightCircle}
                 iconPosition="right"
                 size="lg"
+                loading={isLoading}
+                loadingStateText="Logging in..."
+                onClick={handleLoginClick}
               />
             </div>
           )}
 
           {/* Mobile menu button - Always on the right */}
           <div className="md:hidden">
-            <button 
+            <button
               className="text-gray-700 hover:text-primary-600 p-2"
               onClick={toggleMobileMenu}
               aria-label="Toggle mobile menu"
@@ -182,9 +205,9 @@ export default function Header({ hideSchoolLogin = false }) {
               <Link
                 href="/"
                 className={`block text-gray-700 hover:text-primary-600 font-medium py-2 border-l-4 pl-4 transition-colors duration-200 ${
-                  isActive('/') 
-                    ? 'border-[#182700] text-[#182700] bg-gray-50' 
-                    : 'border-transparent'
+                  isActive("/")
+                    ? "border-[#182700] text-[#182700] bg-gray-50"
+                    : "border-transparent"
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -193,9 +216,9 @@ export default function Header({ hideSchoolLogin = false }) {
               <Link
                 href="/exams"
                 className={`block text-gray-700 hover:text-primary-600 font-medium py-2 border-l-4 pl-4 transition-colors duration-200 ${
-                  isActive('/exams') 
-                    ? 'border-[#182700] text-[#182700] bg-gray-50' 
-                    : 'border-transparent'
+                  isActive("/exams")
+                    ? "border-[#182700] text-[#182700] bg-gray-50"
+                    : "border-transparent"
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -204,9 +227,9 @@ export default function Header({ hideSchoolLogin = false }) {
               <Link
                 href="/about"
                 className={`block text-gray-700 hover:text-primary-600 font-medium py-2 border-l-4 pl-4 transition-colors duration-200 ${
-                  isActive('/about') 
-                    ? 'border-[#182700] text-[#182700] bg-gray-50' 
-                    : 'border-transparent'
+                  isActive("/about")
+                    ? "border-[#182700] text-[#182700] bg-gray-50"
+                    : "border-transparent"
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -215,15 +238,15 @@ export default function Header({ hideSchoolLogin = false }) {
               <Link
                 href="/support"
                 className={`block text-gray-700 hover:text-primary-600 font-medium py-2 border-l-4 pl-4 transition-colors duration-200 ${
-                  isActive('/support') 
-                    ? 'border-[#182700] text-[#182700] bg-gray-50' 
-                    : 'border-transparent'
+                  isActive("/support")
+                    ? "border-[#182700] text-[#182700] bg-gray-50"
+                    : "border-transparent"
                 }`}
                 onClick={closeMobileMenu}
               >
                 Support
               </Link>
-              
+
               {/* Mobile Login Button */}
               {!hideSchoolLogin && (
                 <div className="pt-4 border-t border-gray-200">
@@ -239,6 +262,9 @@ export default function Header({ hideSchoolLogin = false }) {
                     icon={FiArrowRightCircle}
                     iconPosition="right"
                     size="lg"
+                    loading={isLoading}
+                    loadingStateText="Logging in..."
+                    onClick={handleLoginClick}
                   />
                 </div>
               )}

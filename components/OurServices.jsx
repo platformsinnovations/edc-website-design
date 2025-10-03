@@ -60,7 +60,7 @@ const OurServices = () => {
                 rounded="rounded-full"
                 icon={IoArrowForwardCircleOutline}
                 size="lg"
-                className="w-full sm:w-2/3 lg:w-1/3 mt-4"
+                className="w-full sm:w-2/3 lg:w-2/5 mt-4"
               />
             </div>
 
